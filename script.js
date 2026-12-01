@@ -234,6 +234,7 @@ function continueQuestions() {
 // МИНИ-ИГРА 1 — СОЗВЕЗДИЕ
 // ==========================================
 
+
 function showConstellationGame() {
     constellationProgress = 0;
 
@@ -241,13 +242,21 @@ function showConstellationGame() {
         <section class="screen mini-game-screen">
             <div class="eyebrow">CHAPTER II · THE CONSTELLATION</div>
 
+            <div class="sf-guide">
+                <div class="sf-symbol">☠</div>
+                <div class="sf-name">SHADOW FIEND</div>
+                <p class="sf-quote" id="sfQuote">
+                    «Ещё одна душа... Посмотрим, достойна ли ты моей силы».
+                </p>
+            </div>
+
             <div class="magic-symbol">✧</div>
 
             <h2 class="section-title">Собери наше созвездие</h2>
 
             <p class="description">
-                Говорят, что у каждой истории есть своя звезда.
-                Попробуй зажечь пять.
+                Даже Повелитель душ согласился помочь.
+                Зажги пять звёзд, чтобы открыть путь дальше.
             </p>
 
             <div class="star-game">
@@ -271,13 +280,17 @@ function showConstellationGame() {
                 </div>
             </div>
 
-            <div class="bottom-note">FIND YOUR LIGHT IN THE UNIVERSE</div>
+            <div class="bottom-note">SOULS WILL FEED THE FLAME</div>
         </section>
     `);
 }
 
+
 function clickStar(number) {
     if (number <= constellationProgress) return;
+
+    const quote = document.getElementById("sfQuote");
+    const instruction = document.getElementById("starInstruction");
 
     if (number === constellationProgress + 1) {
         constellationProgress++;
@@ -289,17 +302,31 @@ function clickStar(number) {
         document.getElementById("starCounter").textContent =
             `Зажжено звёзд: ${constellationProgress} / 5`;
 
-        if (constellationProgress === 5) {
-            document.getElementById("starInstruction").textContent =
-                "Ты зажгла все звёзды! ✨";
+        const sfQuotes = [
+            "«Первая душа. Неплохо...»",
+            "«Ты начинаешь мне нравиться, смертная».",
+            "«Три души! Я чувствую силу...»",
+            "«Ещё немного. Не разочаруй меня».",
+            "«REQUIEM OF SOULS! Даже я впечатлён!»"
+        ];
 
-            setTimeout(showHeartGame, 1200);
+        quote.textContent = sfQuotes[constellationProgress - 1];
+
+        if (constellationProgress === 5) {
+            instruction.textContent =
+                "Все души собраны! Shadow Fiend доволен.";
+
+            setTimeout(showHeartGame, 1800);
         }
     } else {
-        document.getElementById("starInstruction").textContent =
-            "Попробуй по порядку. У тебя получится! ✨";
+        instruction.textContent =
+            "Не торопись, смертная. Ищи по порядку!";
+
+        quote.textContent =
+            "«Ха! Даже души не собираются в случайном порядке».";
     }
 }
+
 
 // ==========================================
 // МИНИ-ИГРА 2 — ПОИСК СЕРДЦА
