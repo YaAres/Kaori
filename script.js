@@ -337,11 +337,17 @@ function clickStar(number) {
         quote.textContent = sfQuotes[constellationProgress - 1];
 
         if (constellationProgress === 5) {
-            instruction.textContent =
-                "Все души собраны! ZXC Король доволен.";
+    instruction.textContent =
+        "Все души собраны! ZXC Король доволен.";
 
-            setTimeout(showHeartGame, 1800);
-        }
+    const evulya = document.getElementById("evulyaConstellation");
+
+    if (evulya) {
+        evulya.classList.add("evulya-visible");
+    }
+
+    setTimeout(showHeartGame, 4500);
+}
     } else {
         instruction.textContent =
             "Не торопись, смертная. Ищи по порядку!";
