@@ -598,3 +598,100 @@ button:focus-visible {
     font-style: italic;
     margin: 0;
 }
+
+/* SHADOW FIEND ARCANA APPEARANCE */
+
+.constellation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 25px;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.sf-character-panel {
+    position: relative;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    border-radius: 18px;
+    background: radial-gradient(
+        circle at 50% 40%,
+        rgba(150, 15, 25, 0.25),
+        rgba(10, 10, 15, 0.8) 70%
+    );
+}
+
+.sf-arcana-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px) scale(0.95);
+    transition: opacity 0.9s ease, transform 0.9s ease,
+                visibility 0.9s;
+    filter: drop-shadow(0 0 25px rgba(220, 20, 35, 0.5));
+}
+
+.sf-character-panel.sf-visible .sf-arcana-image {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    animation: sfAura 3s ease-in-out infinite alternate;
+}
+
+.sf-dialogue {
+    position: relative;
+    z-index: 2;
+    padding: 15px;
+    margin: 12px;
+    border: 1px solid rgba(190, 55, 65, 0.5);
+    border-radius: 12px;
+    background: rgba(8, 7, 12, 0.9);
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.sf-visible .sf-dialogue {
+    opacity: 1;
+}
+
+.sf-name {
+    color: #e34b59;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.sf-quote {
+    color: #d7c8ce;
+    font-family: Georgia, serif;
+    font-style: italic;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@keyframes sfAura {
+    from {
+        filter: drop-shadow(0 0 15px rgba(200, 20, 35, 0.35));
+    }
+    to {
+        filter: drop-shadow(0 0 35px rgba(255, 25, 45, 0.8));
+    }
+}
+
+@media (max-width: 650px) {
+    .constellation-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sf-character-panel {
+        min-height: 300px;
+    }
+}
