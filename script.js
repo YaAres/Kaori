@@ -8,6 +8,7 @@ const app = document.getElementById("app");
 let currentQuestion = 0;
 let selectedAnswers = [];
 let constellationProgress = 0;
+let alchemistProgress = 0;
 let foundHeart = false;
 let heartPosition = 4;
 let openedTiles = [];
