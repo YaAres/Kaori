@@ -638,3 +638,63 @@ function createConfetti() {
 // ==========================================
 
 startGame();
+function showAlchemistGame() {
+    alchemistProgress = 0;
+
+    const elements = [
+        { number: 53, symbol: "I", name: "Йод" },
+        { number: 3, symbol: "Li", name: "Литий" },
+        { number: 8, symbol: "O", name: "Кислород" },
+        { number: 23, symbol: "V", name: "Ванадий" },
+        { number: 68, symbol: "Er", name: "Эрбий" },
+        { number: 39, symbol: "Y", name: "Иттрий" },
+        { number: 8, symbol: "O", name: "Кислород" },
+        { number: 92, symbol: "U", name: "Уран" }
+    ];
+
+    render(`
+        <section class="screen mini-game-screen">
+            <div class="eyebrow">CHAPTER IV · THE ALCHEMIST'S CODE</div>
+
+            <div class="magic-symbol">⚗</div>
+
+            <h2 class="section-title">Тайна древних алхимиков</h2>
+
+            <p class="description">
+                Найди химический элемент по его атомному номеру
+                и введи его символ. Расшифруй послание.
+            </p>
+
+            <div class="alchemist-card">
+                <div class="alchemist-number" id="alchemistNumber">
+                    53
+                </div>
+
+                <div class="alchemist-label">ATOMIC NUMBER</div>
+
+                <input
+                    type="text"
+                    id="elementAnswer"
+                    class="alchemist-input"
+                    placeholder="Символ элемента..."
+                    autocomplete="off"
+                    maxlength="2"
+                >
+
+                <button class="button" onclick="checkAlchemistAnswer()">
+                    Проверить
+                </button>
+
+                <p id="alchemistFeedback" class="description"></p>
+
+                <div class="game-counter" id="alchemistCounter">
+                    Расшифровано: 0 / 8
+                </div>
+            </div>
+
+            <div class="alchemist-progress" id="alchemistProgress"></div>
+        </section>
+    `);
+
+    window.alchemistElements = elements;
+}
