@@ -559,3 +559,42 @@ button:focus-visible {
     font-style: italic;
     margin: 0;
 }
+
+/* SHADOW FIEND */
+
+.sf-guide {
+    max-width: 340px;
+    margin: 20px auto 28px;
+    padding: 20px;
+    border: 1px solid rgba(180, 65, 65, 0.3);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(90, 20, 25, 0.25),
+        rgba(15, 12, 16, 0.9)
+    );
+    box-shadow: 0 0 35px rgba(170, 20, 35, 0.12);
+}
+
+.sf-symbol {
+    font-size: 48px;
+    color: #c94b55;
+    text-shadow: 0 0 25px rgba(220, 35, 45, 0.7);
+    margin-bottom: 8px;
+}
+
+.sf-name {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #d4777d;
+    margin-bottom: 14px;
+}
+
+.sf-quote {
+    color: #c9bfc2;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.7;
+    font-style: italic;
+    margin: 0;
+}
