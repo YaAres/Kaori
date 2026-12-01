@@ -347,7 +347,7 @@ function clickStar(number) {
         evulya.classList.add("evulya-visible");
     }
 
-    setTimeout(showHeartGame, 4500);
+    setTimeout(showAlchemistGame, 4500);
 }
     } else {
         instruction.textContent =
