@@ -661,8 +661,7 @@ function showAlchemistGame() {
             <h2 class="section-title">Тайна древних алхимиков</h2>
 
             <p class="description">
-                Найди химический элемент по его атомному номеру
-                и введи его символ. Расшифруй послание.
+            Дура, расшифруй послание.
             </p>
 
             <div class="alchemist-card">
@@ -670,7 +669,7 @@ function showAlchemistGame() {
                     53
                 </div>
 
-                <div class="alchemist-label">ATOMIC NUMBER</div>
+                <div class="alchemist-label">???</div>
 
                 <input
                     type="text"
