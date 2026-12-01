@@ -698,3 +698,59 @@ function showAlchemistGame() {
 
     window.alchemistElements = elements;
 }
+function checkAlchemistAnswer() {
+    const elements = window.alchemistElements;
+    const input = document.getElementById("elementAnswer");
+    const feedback = document.getElementById("alchemistFeedback");
+
+    if (!input || !feedback) return;
+
+    const answer = input.value.trim().toLowerCase();
+    const correct = elements[alchemistProgress].symbol.toLowerCase();
+
+    if (answer === correct) {
+        alchemistProgress++;
+
+        feedback.textContent = "Верно! Элемент найден.";
+        feedback.style.color = "#b9a9d4";
+
+        const progress = document.getElementById("alchemistProgress");
+        progress.textContent = elements
+            .slice(0, alchemistProgress)
+            .map(element => element.symbol)
+            .join(" · ");
+
+        document.getElementById("alchemistCounter").textContent =
+            `Расшифровано: ${alchemistProgress} / 8`;
+
+        if (alchemistProgress === elements.length) {
+            setTimeout(() => {
+                render(`
+                    <section class="screen mini-game-screen">
+                        <div class="eyebrow">THE SECRET HAS BEEN REVEALED</div>
+                        <div class="magic-symbol">✧</div>
+                        <h2 class="section-title">Ты разгадала послание</h2>
+                        <div class="alchemist-final">I LOVE YOU</div>
+                        <p class="description">
+                            «Некоторые формулы невозможно объяснить наукой.
+                            Но эту, кажется, ты только что расшифровала».
+                        </p>
+                        <button class="button" onclick="showHeartGame()">
+                            Продолжить
+                        </button>
+                    </section>
+                `);
+            }, 1200);
+
+            return;
+        }
+
+        document.getElementById("alchemistNumber").textContent =
+            elements[alchemistProgress].number;
+
+        input.value = "";
+    } else {
+        feedback.textContent = "Не тот элемент. Попробуй ещё раз.";
+        feedback.style.color = "#e36b75";
+    }
+}
