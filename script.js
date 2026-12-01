@@ -325,14 +325,14 @@ function clickStar(number) {
             "«Хм. Ты оказалась настойчивее, чем я думал».",
             "«Три души! Моя сила возвращается».",
             "«Ещё немного. Не заставляй меня ждать».",
-            "«REQUIEM OF SOULS! Даже я впечатлён!»"
+            "REQUIEM OF СПАЛАХУЙКА!!! 💀🔥"
         ];
 
         quote.textContent = sfQuotes[constellationProgress - 1];
 
         if (constellationProgress === 5) {
             instruction.textContent =
-                "Все души собраны! Shadow Fiend доволен.";
+                "Все души собраны! ZXC Король доволен.";
 
             setTimeout(showHeartGame, 1800);
         }
@@ -474,7 +474,7 @@ function openLetter() {
 
                 <p class="letter-signature">
                     С любовью,<br>
-                    твой Артём ❤️
+                    твой Тёмик ❤️
                 </p>
             </div>
 
