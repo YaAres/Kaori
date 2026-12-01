@@ -235,6 +235,7 @@ function continueQuestions() {
 // ==========================================
 
 
+
 function showConstellationGame() {
     constellationProgress = 0;
 
@@ -242,42 +243,51 @@ function showConstellationGame() {
         <section class="screen mini-game-screen">
             <div class="eyebrow">CHAPTER II · THE CONSTELLATION</div>
 
-            <div class="sf-guide">
-                <div class="sf-symbol">☠</div>
-                <div class="sf-name">SHADOW FIEND</div>
-                <p class="sf-quote" id="sfQuote">
-                    «Ещё одна душа... Посмотрим, достойна ли ты моей силы».
-                </p>
-            </div>
-
             <div class="magic-symbol">✧</div>
 
             <h2 class="section-title">Собери наше созвездие</h2>
 
             <p class="description">
-                Даже Повелитель душ согласился помочь.
                 Зажги пять звёзд, чтобы открыть путь дальше.
             </p>
 
-            <div class="star-game">
-                <div class="star-instruction" id="starInstruction">
-                    Найди звёзды по порядку: 1 → 2 → 3 → 4 → 5
+            <div class="constellation-layout">
+
+                <div class="sf-character-panel" id="sfPanel">
+                    <img
+                        src="shadow-fiend.png"
+                        class="sf-arcana-image"
+                        alt="Shadow Fiend Arcana">
+
+                    <div class="sf-dialogue">
+                        <div class="sf-name">SHADOW FIEND</div>
+                        <p class="sf-quote" id="sfQuote">
+                            «Посмотрим, кто осмелится потревожить мои души...»
+                        </p>
+                    </div>
                 </div>
 
-                <div class="star-grid">
-                    ${[1, 2, 3, 4, 5].map(number => `
-                        <button
-                            class="star-button"
-                            id="star-${number}"
-                            onclick="clickStar(${number})">
-                            ✦
-                        </button>
-                    `).join("")}
+                <div class="star-game">
+                    <div class="star-instruction" id="starInstruction">
+                        Найди звёзды по порядку: 1 → 2 → 3 → 4 → 5
+                    </div>
+
+                    <div class="star-grid">
+                        ${[1, 2, 3, 4, 5].map(number => `
+                            <button
+                                class="star-button"
+                                id="star-${number}"
+                                onclick="clickStar(${number})">
+                                ✦
+                            </button>
+                        `).join("")}
+                    </div>
+
+                    <div class="game-counter" id="starCounter">
+                        Зажжено звёзд: 0 / 5
+                    </div>
                 </div>
 
-                <div class="game-counter" id="starCounter">
-                    Зажжено звёзд: 0 / 5
-                </div>
             </div>
 
             <div class="bottom-note">SOULS WILL FEED THE FLAME</div>
@@ -286,7 +296,15 @@ function showConstellationGame() {
 }
 
 
+
 function clickStar(number) {
+    // Показываем Shadow Fiend при самом первом клике
+    const sfPanel = document.getElementById("sfPanel");
+
+    if (sfPanel) {
+        sfPanel.classList.add("sf-visible");
+    }
+
     if (number <= constellationProgress) return;
 
     const quote = document.getElementById("sfQuote");
@@ -303,10 +321,10 @@ function clickStar(number) {
             `Зажжено звёзд: ${constellationProgress} / 5`;
 
         const sfQuotes = [
-            "«Первая душа. Неплохо...»",
-            "«Ты начинаешь мне нравиться, смертная».",
-            "«Три души! Я чувствую силу...»",
-            "«Ещё немного. Не разочаруй меня».",
+            "«Первая душа... неплохо, смертная».",
+            "«Хм. Ты оказалась настойчивее, чем я думал».",
+            "«Три души! Моя сила возвращается».",
+            "«Ещё немного. Не заставляй меня ждать».",
             "«REQUIEM OF SOULS! Даже я впечатлён!»"
         ];
 
