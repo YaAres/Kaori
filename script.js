@@ -1,65 +1,570 @@
-javascript
 
-Copy code
-const questions = [
-    // Вопросы здесь
-];
+// ==========================================
+// KAORI — Романтическое приключение для Евы
+// ==========================================
+
+const app = document.getElementById("app");
 
 let currentQuestion = 0;
-const app = document.getElementById('app');
+let selectedAnswers = [];
+let constellationProgress = 0;
+let foundHeart = false;
+let heartPosition = 4;
+let openedTiles = [];
+
+const questions = [
+    {
+        text: "Если бы мы встретились в другой вселенной, ты бы снова меня нашла?",
+        options: [
+            "Конечно. Даже среди миллиарда звёзд ❤️",
+            "Только если бы у тебя были суперсилы!",
+            "Я бы тебя сама отыскала"
+        ],
+        reaction: "Кажется, даже разные вселенные не способны нас запутать..."
+    },
+    {
+        text: "Если бы мы были героями RPG, кем бы мы стали?",
+        options: [
+            "Магом и хранительницей магии",
+            "Воином и его принцессой",
+            "Виспом и Рубиком!"
+        ],
+        reaction: "Главное, чтобы мы всегда были в одной команде."
+    },
+    {
+        text: "Кто первым начинает скучать, если мы не общаемся пять минут?",
+        options: [
+            "Ты, даже не сомневаюсь!",
+            "Я. Но никому не говори...",
+            "Мы оба, и это очевидно"
+        ],
+        reaction: "Пять минут без тебя — почти целая вечность."
+    },
+    {
+        text: "Если бы наша история была фильмом, какой жанр подошёл бы лучше?",
+        options: [
+            "Романтическое фэнтези",
+            "Космическое приключение",
+            "Комедия с очень счастливым концом"
+        ],
+        reaction: "Какой бы ни был жанр, я хочу увидеть все наши серии."
+    },
+    {
+        text: "Что бы ты выбрала для нашего идеального вечера?",
+        options: [
+            "Разговоры обо всём на свете",
+            "Пианино, звёзды и уют",
+            "Просто быть рядом"
+        ],
+        reaction: "Иногда самые простые моменты становятся самыми дорогими."
+    },
+    {
+        text: "А теперь самый важный вопрос...",
+        options: [
+            "Я готова узнать!",
+            "Мне уже немного интересно...",
+            "Так, что ты задумал? 👀"
+        ],
+        reaction: "Тогда пора перейти к последнему испытанию."
+    }
+];
+
+const reactions = [
+    "Даже галактики могут позавидовать такой связи.",
+    "Маленькая подсказка: мне нравится ход твоих мыслей.",
+    "Запоминаю. Это может пригодиться в нашей следующей главе."
+];
+
+// ==========================================
+// ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+// ==========================================
+
+function render(content) {
+    app.innerHTML = content;
+    window.scrollTo(0, 0);
+}
+
+function restartGame() {
+    currentQuestion = 0;
+    selectedAnswers = [];
+    constellationProgress = 0;
+    foundHeart = false;
+    openedTiles = [];
+    startGame();
+}
+
+// ==========================================
+// ЭКРАН 1 — ВСТУПЛЕНИЕ
+// ==========================================
 
 function startGame() {
-    app.innerHTML = `
-        <div class="title">Привет, принцесса.</div>
-        <button class="button" onclick="nextQuestion()">Начать приключение</button>
-    `;
+    render(`
+        <section class="screen intro-screen">
+            <div class="eyebrow">A LITTLE ADVENTURE FOR YOU</div>
+
+            <div class="magic-symbol">✧</div>
+
+            <h1 class="main-title">
+                Операция:<br>
+                <span>сердце принцессы</span>
+            </h1>
+
+            <p class="description">
+                Привет, Ева.<br>
+                Где-то среди бесконечных звёзд
+                для тебя приготовлено маленькое приключение.
+            </p>
+
+            <p class="muted-text">
+                Несколько испытаний. Немного магии.
+                И кое-что, что я давно хотел тебе сказать.
+            </p>
+
+            <button class="primary-button" onclick="beginQuestions()">
+                Начать приключение <span>→</span>
+            </button>
+
+            <div class="bottom-note">MADE WITH LOVE · JUST FOR YOU</div>
+        </section>
+    `);
 }
 
-function nextQuestion() {
-    if (currentQuestion < questions.length) {
-        showQuestion(questions[currentQuestion]);
-        currentQuestion++;
-    } else {
-        showSecretMessage();
+// ==========================================
+// ЭКРАН 2 — ВОПРОСЫ
+// ==========================================
+
+function beginQuestions() {
+    currentQuestion = 0;
+    selectedAnswers = [];
+    showQuestion();
+}
+
+function showQuestion() {
+    if (currentQuestion >= questions.length) {
+        showConstellationGame();
+        return;
     }
-}
 
-function showQuestion(question) {
-    app.innerHTML = `
-        <div class="title">${question.text}</div>
-        ${question.options.map((option, index) => `
-            <button class="button" onclick="selectAnswer(${index})">${option}</button>
-        `).join('')}
-    `;
+    const question = questions[currentQuestion];
+    const progress = Math.round(
+        (currentQuestion / questions.length) * 100
+    );
+
+    render(`
+        <section class="screen quiz-screen">
+            <div class="eyebrow">CHAPTER I · THE QUESTIONS</div>
+
+            <div class="progress-info">
+                <span>Испытание ${currentQuestion + 1} из ${questions.length}</span>
+                <span>${progress}%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" style="width:${progress}%"></div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-number">✧ ${String(currentQuestion + 1).padStart(2, "0")} ✧</div>
+
+                <h2 class="question-title">${question.text}</h2>
+
+                <div class="answer-list">
+                    ${question.options.map((option, index) => `
+                        <button class="answer-button"
+                            onclick="selectAnswer(${index})">
+                            <span class="answer-marker">${String.fromCharCode(65 + index)}</span>
+                            <span>${option}</span>
+                        </button>
+                    `).join("")}
+                </div>
+            </div>
+
+            <div class="bottom-note">EVERY ANSWER IS A LITTLE PIECE OF MAGIC</div>
+        </section>
+    `);
 }
 
 function selectAnswer(index) {
-    // Реакция после ответа
-    nextQuestion();
+    const question = questions[currentQuestion];
+
+    selectedAnswers.push({
+        question: question.text,
+        answer: question.options[index]
+    });
+
+    const reaction = currentQuestion === questions.length - 1
+        ? question.reaction
+        : reactions[Math.floor(Math.random() * reactions.length)];
+
+    render(`
+        <section class="screen reaction-screen">
+            <div class="magic-symbol">✧</div>
+
+            <div class="eyebrow">YOUR ANSWER HAS BEEN RECORDED</div>
+
+            <h2 class="reaction-title">Какой интересный выбор...</h2>
+
+            <p class="description">${reaction}</p>
+
+            <button class="primary-button" onclick="continueQuestions()">
+                Продолжить <span>→</span>
+            </button>
+        </section>
+    `);
 }
 
-function showSecretMessage() {
-    app.innerHTML = `
-        <div class="title">Все испытания пройдены!</div>
-        <button class="button" onclick="showFinalScreen()">Продолжить</button>
-    `;
+function continueQuestions() {
+    currentQuestion++;
+    showQuestion();
 }
 
-function showFinalScreen() {
-    app.innerHTML = `
-        <div class="title">Ева, знаешь...</div>
-        <p>Я хочу быть твоим человеком...</p>
-        <button class="button" onclick="conclude('yes')">Да ❤️</button>
-        <button class="button" onclick="conclude('think')">Мне нужно подумать</button>
-    `;
+// ==========================================
+// МИНИ-ИГРА 1 — СОЗВЕЗДИЕ
+// ==========================================
+
+function showConstellationGame() {
+    constellationProgress = 0;
+
+    render(`
+        <section class="screen mini-game-screen">
+            <div class="eyebrow">CHAPTER II · THE CONSTELLATION</div>
+
+            <div class="magic-symbol">✧</div>
+
+            <h2 class="section-title">Собери наше созвездие</h2>
+
+            <p class="description">
+                Говорят, что у каждой истории есть своя звезда.
+                Попробуй зажечь пять.
+            </p>
+
+            <div class="star-game">
+                <div class="star-instruction" id="starInstruction">
+                    Найди звёзды по порядку: 1 → 2 → 3 → 4 → 5
+                </div>
+
+                <div class="star-grid">
+                    ${[1, 2, 3, 4, 5].map(number => `
+                        <button
+                            class="star-button"
+                            id="star-${number}"
+                            onclick="clickStar(${number})">
+                            ✦
+                        </button>
+                    `).join("")}
+                </div>
+
+                <div class="game-counter" id="starCounter">
+                    Зажжено звёзд: 0 / 5
+                </div>
+            </div>
+
+            <div class="bottom-note">FIND YOUR LIGHT IN THE UNIVERSE</div>
+        </section>
+    `);
 }
 
-function conclude(response) {
-    if (response === 'yes') {
-        app.innerHTML = `<div class="title">Ура! ❤️ Фейерверк! 🎉</div>`;
+function clickStar(number) {
+    if (number <= constellationProgress) return;
+
+    if (number === constellationProgress + 1) {
+        constellationProgress++;
+
+        const star = document.getElementById(`star-${number}`);
+        star.classList.add("star-active");
+        star.innerHTML = "★";
+
+        document.getElementById("starCounter").textContent =
+            `Зажжено звёзд: ${constellationProgress} / 5`;
+
+        if (constellationProgress === 5) {
+            document.getElementById("starInstruction").textContent =
+                "Ты зажгла все звёзды! ✨";
+
+            setTimeout(showHeartGame, 1200);
+        }
     } else {
-        app.innerHTML = `<div class="title">Не торопись, подумай! 😊</div>`;
+        document.getElementById("starInstruction").textContent =
+            "Попробуй по порядку. У тебя получится! ✨";
     }
 }
+
+// ==========================================
+// МИНИ-ИГРА 2 — ПОИСК СЕРДЦА
+// ==========================================
+
+function showHeartGame() {
+    heartPosition = Math.floor(Math.random() * 9);
+    openedTiles = [];
+    foundHeart = false;
+
+    render(`
+        <section class="screen mini-game-screen">
+            <div class="eyebrow">CHAPTER III · THE LOST ARTIFACT</div>
+
+            <div class="magic-symbol">♡</div>
+
+            <h2 class="section-title">Найди потерянное сердце</h2>
+
+            <p class="description">
+                Где-то среди этих девяти артефактов
+                спрятано кое-что особенное.
+            </p>
+
+            <div class="heart-grid">
+                ${Array.from({ length: 9 }, (_, index) => `
+                    <button
+                        class="artifact-button"
+                        id="artifact-${index}"
+                        onclick="openArtifact(${index})">
+                        ?
+                    </button>
+                `).join("")}
+            </div>
+
+            <div class="game-counter" id="artifactMessage">
+                Найди спрятанное сердце ❤️
+            </div>
+
+            <div class="bottom-note">SOME THINGS ARE WORTH FINDING</div>
+        </section>
+    `);
+}
+
+function openArtifact(index) {
+    if (openedTiles.includes(index) || foundHeart) return;
+
+    openedTiles.push(index);
+
+    const tile = document.getElementById(`artifact-${index}`);
+
+    if (index === heartPosition) {
+        foundHeart = true;
+        tile.innerHTML = "❤️";
+        tile.classList.add("artifact-found");
+
+        document.getElementById("artifactMessage").textContent =
+            "Ты нашла самое ценное сокровище!";
+
+        setTimeout(showSecretMessage, 1600);
+    } else {
+        tile.innerHTML = "✧";
+        tile.classList.add("artifact-empty");
+
+        document.getElementById("artifactMessage").textContent =
+            "Здесь только немного магии. Ищи дальше!";
+    }
+}
+
+// ==========================================
+// ЭКРАН 3 — СЕКРЕТНОЕ ПИСЬМО
+// ==========================================
+
+function showSecretMessage() {
+    render(`
+        <section class="screen letter-screen">
+            <div class="eyebrow">CHAPTER IV · A SECRET MESSAGE</div>
+
+            <div class="letter-icon">✉</div>
+
+            <h2 class="section-title">Одно письмо для тебя</h2>
+
+            <p class="description">
+                Все испытания пройдены.
+                Созвездие собрано.
+                Потерянное сердце найдено.
+            </p>
+
+            <p class="muted-text">
+                Но впереди ещё кое-что.
+                Кажется, пришло время открыть письмо...
+            </p>
+
+            <button class="primary-button" onclick="openLetter()">
+                Открыть письмо <span>♡</span>
+            </button>
+        </section>
+    `);
+}
+
+function openLetter() {
+    render(`
+        <section class="screen letter-screen">
+            <div class="eyebrow">A LETTER FROM ME TO YOU</div>
+
+            <div class="letter-paper">
+                <div class="letter-decoration">✧</div>
+
+                <h2>Моя дорогая Ева...</h2>
+
+                <p>
+                    Знаешь, я мог бы бесконечно придумывать
+                    вопросы, проходить с тобой испытания
+                    и создавать целые вселенные.
+                </p>
+
+                <p>
+                    Но иногда даже самых красивых слов
+                    недостаточно, чтобы передать то,
+                    насколько человек тебе дорог.
+                </p>
+
+                <p>
+                    Я хочу, чтобы впереди у нас было
+                    ещё много историй, приключений,
+                    смешных моментов и воспоминаний.
+                </p>
+
+                <p class="letter-signature">
+                    С любовью,<br>
+                    твой Артём ❤️
+                </p>
+            </div>
+
+            <button class="primary-button" onclick="showFinalScreen()">
+                Последний вопрос <span>→</span>
+            </button>
+        </section>
+    `);
+}
+
+// ==========================================
+// ЭКРАН 4 — ПРЕДЛОЖЕНИЕ
+// ==========================================
+
+function showFinalScreen() {
+    render(`
+        <section class="screen final-screen">
+            <div class="eyebrow">THE FINAL CHAPTER</div>
+
+            <div class="final-heart">♡</div>
+
+            <h1 class="final-title">
+                Ева, у меня<br>
+                есть вопрос...
+            </h1>
+
+            <p class="final-message">
+                Я хочу быть не просто человеком,
+                с которым ты переписываешься,
+                смеёшься и делишься своими днями.
+            </p>
+
+            <p class="final-message">
+                Я хочу быть твоим человеком.
+                Создавать с тобой воспоминания,
+                переживать трудности, радоваться мелочам
+                и продолжать нашу историю.
+            </p>
+
+            <h2 class="proposal-question">
+                Ты согласна стать моей девушкой?
+            </h2>
+
+            <div class="final-buttons">
+                <button class="primary-button yes-button"
+                    onclick="conclude('yes')">
+                    Да ❤️
+                </button>
+
+                <button class="secondary-button"
+                    onclick="conclude('think')">
+                    Мне нужно подумать
+                </button>
+            </div>
+
+            <div class="bottom-note">OUR STORY IS STILL BEING WRITTEN</div>
+        </section>
+    `);
+}
+
+// ==========================================
+// ФИНАЛЬНЫЙ ОТВЕТ
+// ==========================================
+
+function conclude(response) {
+    if (response === "yes") {
+        render(`
+            <section class="screen celebration-screen">
+                <div class="eyebrow">A NEW CHAPTER BEGINS</div>
+
+                <div class="celebration-heart">❤️</div>
+
+                <h1 class="main-title">
+                    Это только<br>
+                    <span>начало...</span>
+                </h1>
+
+                <p class="description">
+                    Ева, спасибо, что ты есть в моей жизни.
+                    Пусть впереди нас ждёт ещё множество
+                    прекрасных историй.
+                </p>
+
+                <div class="celebration-message">
+                    Я тебя люблю ❤️
+                </div>
+
+                <button class="secondary-button" onclick="restartGame()">
+                    Пройти приключение ещё раз
+                </button>
+            </section>
+        `);
+
+        createConfetti();
+    } else {
+        render(`
+            <section class="screen reaction-screen">
+                <div class="magic-symbol">♡</div>
+
+                <h2 class="section-title">Всё хорошо, принцесса.</h2>
+
+                <p class="description">
+                    Я не хочу торопить тебя.
+                    Мне важно, чтобы ты ответила так,
+                    как действительно чувствуешь.
+                </p>
+
+                <p class="muted-text">
+                    Какой бы ни был твой ответ,
+                    спасибо, что прошла это приключение.
+                </p>
+
+                <button class="secondary-button" onclick="restartGame()">
+                    Вернуться к началу
+                </button>
+            </section>
+        `);
+    }
+}
+
+// ==========================================
+// КОНФЕТТИ ДЛЯ ПРАЗДНИЧНОГО ФИНАЛА
+// ==========================================
+
+function createConfetti() {
+    const symbols = ["❤️", "✨", "💜", "✦", "♡"];
+
+    for (let i = 0; i < 45; i++) {
+        const particle = document.createElement("div");
+
+        particle.className = "confetti-particle";
+        particle.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        particle.style.left = Math.random() * 100 + "vw";
+        particle.style.animationDelay = Math.random() * 3 + "s";
+        particle.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 8000);
+    }
+}
+
+// ==========================================
+// ЗАПУСК
+// ==========================================
 
 startGame();
