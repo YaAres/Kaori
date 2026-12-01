@@ -97,10 +97,21 @@ function restartGame() {
 // ЭКРАН 1 — ВСТУПЛЕНИЕ
 // ==========================================
 
+
 function startGame() {
     render(`
         <section class="screen intro-screen">
+
             <div class="eyebrow">A LITTLE ADVENTURE FOR YOU</div>
+
+            <div class="oracle-guide">
+                <div class="oracle-symbol">☯</div>
+                <div class="oracle-name">THE ORACLE</div>
+                <p class="oracle-quote">
+                    «Даже сквозь бесконечность времени
+                    я вижу историю, которой ещё предстоит начаться...»
+                </p>
+            </div>
 
             <div class="magic-symbol">✧</div>
 
@@ -128,6 +139,7 @@ function startGame() {
         </section>
     `);
 }
+
 
 // ==========================================
 // ЭКРАН 2 — ВОПРОСЫ
