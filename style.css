@@ -520,3 +520,42 @@ button:focus-visible {
         width: 100%;
     }
 }
+
+/* ORACLE — MYSTICAL GUIDE */
+
+.oracle-guide {
+    max-width: 340px;
+    margin: 25px auto 30px;
+    padding: 22px;
+    border: 1px solid rgba(170, 160, 190, 0.25);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(90, 75, 115, 0.18),
+        rgba(20, 20, 28, 0.65)
+    );
+    box-shadow: 0 0 35px rgba(120, 90, 170, 0.08);
+}
+
+.oracle-symbol {
+    font-size: 48px;
+    color: #c5b5e8;
+    text-shadow: 0 0 22px rgba(180, 150, 255, 0.6);
+    margin-bottom: 8px;
+}
+
+.oracle-name {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #b9a9d4;
+    margin-bottom: 15px;
+}
+
+.oracle-quote {
+    color: #c3bdcc;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.7;
+    font-style: italic;
+    margin: 0;
+}
