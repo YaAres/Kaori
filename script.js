@@ -1,4 +1,3 @@
-
 // ==========================================
 // KAORI — Романтическое приключение для Евы
 // ==========================================
@@ -637,7 +636,6 @@ function createConfetti() {
 // ЗАПУСК
 // ==========================================
 
-startGame();
 function showAlchemistGame() {
     alchemistProgress = 0;
 
@@ -734,7 +732,7 @@ function checkAlchemistAnswer() {
                             «Некоторые формулы невозможно объяснить наукой.
                             Но эту, кажется, ты только что расшифровала».
                         </p>
-                        <button class="button" onclick="showHeartGame()">
+                        <button class="button" onclick="startMusicChapter()">
                             Продолжить
                         </button>
                     </section>
@@ -753,3 +751,274 @@ function checkAlchemistAnswer() {
         feedback.style.color = "#e36b75";
     }
 }
+
+// ==========================================
+// МУЗЫКАЛЬНАЯ ГЛАВА — ПЯТЬ ИСТОРИЙ
+// ==========================================
+
+const musicSongs = [
+    {
+        title: "Трупный синод",
+        artist: "PYROKINESIS",
+        questions: [
+            {
+                text: "Кого герой призывает, когда вместо небес обращается к пустоте?",
+                options: ["Азазеля", "Набассу", "Бафомета", "Вельзевула"],
+                correct: 1
+            },
+            {
+                text: "Чей череп держит герой, сравнивая себя с Гамлетом?",
+                options: ["Цезаря", "Йорика", "Пилата", "Вараввы"],
+                correct: 1
+            }
+        ]
+    },
+    {
+        title: "Сигаретка без кнопки",
+        artist: "PYROKINESIS",
+        questions: [
+            {
+                text: "Какой образ появляется в строках о пряничном доме и полной луне?",
+                options: [
+                    "Луна, словно нянечка, наблюдающая из окна",
+                    "Луна отражается в пустом бокале",
+                    "Луна освещает дорогу домой",
+                    "Луна скрывается за занавесками"
+                ],
+                correct: 0
+            },
+            {
+                text: "С каким французским выражением герой сравнивает поведение девушки?",
+                options: ["C'est la vie", "Cherchez la femme", "Déjà vu", "L'amour toujours"],
+                correct: 1
+            }
+        ]
+    },
+    {
+        title: "Сшитые имена",
+        artist: "PYROKINESIS",
+        questions: [
+            {
+                text: "С кем сравнивается разноцветие точек в небе?",
+                options: ["Фредди Меркьюри", "Дэвидом Боуи", "Элвисом Пресли", "Куртом Кобейном"],
+                correct: 1
+            },
+            {
+                text: "Какой предмет автор упоминает в сравнении с крошащейся материей?",
+                options: ["Брауни", "Круассан", "Шоколадная конфета", "Печенье с предсказанием"],
+                correct: 0
+            }
+        ]
+    },
+    {
+        title: "Виа Долороса",
+        artist: "PYROKINESIS",
+        questions: [
+            {
+                text: "Что герой собирается вбить в собственную грудь, говоря о своём бутафорном доме?",
+                options: ["Серебряный гвоздь", "Кол из осины", "Осколок креста", "Железный штырь"],
+                correct: 1
+            },
+            {
+                text: "Какую последовательность цифр герой выделяет в песне, связывая её с броском костей?",
+                options: ["3–6–2", "6–1–6", "1–4–5", "2–5–6"],
+                correct: 1
+            }
+        ]
+    },
+    {
+        title: "Дети немой страны",
+        artist: "КОНЕЦ СОЛНЕЧНЫХ ДНЕЙ",
+        questions: [
+            {
+                text: "Что герой говорит о себе и других людях, называя их детьми одной страны?",
+                options: ["Забытой страны", "Слепой страны", "Потерянной страны", "Чужой страны"],
+                correct: 1
+            },
+            {
+                text: "Какие дома упоминаются в песне как часть образа страны?",
+                options: ["Деревянные дома", "Панельные дома", "Заброшенные дома", "Кирпичные многоэтажки"],
+                correct: 1
+            }
+        ]
+    }
+];
+
+let musicSongIndex = 0;
+let musicQuestionIndex = 0;
+let musicCompletedQuestions = new Set();
+let musicCompletedSongs = new Set();
+let musicAnswerLocked = false;
+let musicTransitionTimer = null;
+
+function resetMusicChapter() {
+    if (musicTransitionTimer) clearTimeout(musicTransitionTimer);
+    musicSongIndex = 0;
+    musicQuestionIndex = 0;
+    musicCompletedQuestions = new Set();
+    musicCompletedSongs = new Set();
+    musicAnswerLocked = false;
+}
+
+function startMusicChapter() {
+    resetMusicChapter();
+    render(`
+        <section class="screen music-intro-screen">
+            <div class="music-atmosphere"></div>
+            <div class="eyebrow">A QUIET CHALLENGE</div>
+            <div class="music-intro-copy">
+                <p>Я уверен, ты справишься.</p>
+                <p>Пять историй. Пять испытаний.<br>И кое-что ещё, о чём ты пока не знаешь.</p>
+                <p>Не спеши. Наслаждайся каждой историей.</p>
+            </div>
+            <button class="primary-button music-start-button" onclick="showMusicSongIntro()">Начать</button>
+        </section>
+    `);
+}
+
+function musicGemMarkup(count = musicCompletedSongs.size) {
+    return `<div class="music-gems" aria-hidden="true">${Array.from({length: count}, () => '<span class="music-gem"></span>').join('')}</div>`;
+}
+
+function showMusicSongIntro() {
+    const song = musicSongs[musicSongIndex];
+    render(`
+        <section class="screen music-screen song-mood-${musicSongIndex}">
+            <div class="music-atmosphere"></div>
+            ${musicGemMarkup()}
+            <div class="music-song-reveal">
+                <div class="eyebrow">THE ${String(musicSongIndex + 1).padStart(2, '0')} STORY</div>
+                <h2 class="music-song-title">${song.title}</h2>
+                <div class="music-artist">${song.artist}</div>
+            </div>
+        </section>
+    `);
+    musicTransitionTimer = setTimeout(() => {
+        musicQuestionIndex = musicSongIndex * 2;
+        showMusicQuestion();
+    }, 2100);
+}
+
+function showMusicQuestion() {
+    musicAnswerLocked = false;
+    const song = musicSongs[musicSongIndex];
+    const localQuestionIndex = musicQuestionIndex % 2;
+    const question = song.questions[localQuestionIndex];
+    const isCompleted = musicCompletedQuestions.has(musicQuestionIndex);
+    render(`
+        <section class="screen music-screen song-mood-${musicSongIndex}">
+            <div class="music-atmosphere"></div>
+            ${musicGemMarkup()}
+            <div class="music-question-wrap">
+                <div class="eyebrow">${song.title}</div>
+                <h2 class="music-question-title">${question.text}</h2>
+                <div class="music-answer-list ${isCompleted ? 'music-already-completed' : ''}">
+                    ${question.options.map((option, index) => `
+                        <button class="music-answer-button" ${isCompleted ? 'disabled' : ''} onclick="answerMusicQuestion(${index})">
+                            <span class="music-answer-marker">${String.fromCharCode(65 + index)}</span>
+                            <span>${option}</span>
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="music-navigation">
+                    ${musicQuestionIndex > 0 ? '<button class="secondary-button" onclick="goToPreviousMusicQuestion()">← Назад</button>' : ''}
+                    ${isCompleted ? '<button class="primary-button" onclick="goToNextMusicQuestion()">Продолжить →</button>' : ''}
+                </div>
+            </div>
+        </section>
+    `);
+}
+
+function answerMusicQuestion(answerIndex) {
+    if (musicAnswerLocked) return;
+    const question = musicSongs[musicSongIndex].questions[musicQuestionIndex % 2];
+    const buttons = Array.from(document.querySelectorAll('.music-answer-button'));
+    const chosen = buttons[answerIndex];
+    if (!chosen) return;
+
+    if (answerIndex !== question.correct) {
+        musicAnswerLocked = true;
+        chosen.classList.add('music-wrong');
+        const flash = document.createElement('div');
+        flash.className = 'music-lightning-flash';
+        document.querySelector('.music-screen')?.appendChild(flash);
+        setTimeout(() => {
+            flash.remove();
+            chosen.classList.remove('music-wrong');
+            musicAnswerLocked = false;
+        }, 650);
+        return;
+    }
+
+    musicAnswerLocked = true;
+    musicCompletedQuestions.add(musicQuestionIndex);
+    chosen.classList.add('music-correct');
+    buttons.forEach((button, index) => {
+        if (index !== answerIndex) button.classList.add('music-fade');
+    });
+
+    const songQuestionNumber = musicQuestionIndex % 2;
+    musicTransitionTimer = setTimeout(() => {
+        if (songQuestionNumber === 0) {
+            musicQuestionIndex++;
+            showMusicQuestion();
+        } else {
+            musicCompletedSongs.add(musicSongIndex);
+            showMusicGemReward();
+        }
+    }, 1050);
+}
+
+function goToPreviousMusicQuestion() {
+    if (musicQuestionIndex <= 0) return;
+    musicQuestionIndex--;
+    musicSongIndex = Math.floor(musicQuestionIndex / 2);
+    showMusicQuestion();
+}
+
+function goToNextMusicQuestion() {
+    if (musicQuestionIndex >= musicSongs.length * 2 - 1) return;
+    musicQuestionIndex++;
+    musicSongIndex = Math.floor(musicQuestionIndex / 2);
+    if (musicQuestionIndex % 2 === 0 && !musicCompletedSongs.has(musicSongIndex)) {
+        showMusicSongIntro();
+    } else {
+        showMusicQuestion();
+    }
+}
+
+function showMusicGemReward() {
+    render(`
+        <section class="screen music-screen music-gem-screen song-mood-${musicSongIndex}">
+            <div class="music-atmosphere"></div>
+            ${musicGemMarkup(Math.max(0, musicCompletedSongs.size - 1))}
+            <div class="music-gem-arrival"><span class="music-gem music-gem-large"></span></div>
+        </section>
+    `);
+    musicTransitionTimer = setTimeout(() => {
+        if (musicSongIndex < musicSongs.length - 1) {
+            musicSongIndex++;
+            showMusicSongIntro();
+        } else {
+            showMusicCrownReveal();
+        }
+    }, 1750);
+}
+
+function showMusicCrownReveal() {
+    render(`
+        <section class="screen music-screen music-crown-screen">
+            <div class="music-atmosphere"></div>
+            <div class="music-crown-gems">${musicGemMarkup(5)}</div>
+            <div class="music-crown-stage">
+                <div class="music-crown">♛</div>
+                <div class="music-crown-name">Корона Евы Королевы</div>
+                <div class="music-crown-message">Ты моя Королева, слушаю и повинуюсь, раф раф</div>
+                <button class="primary-button music-continue-button" onclick="showHeartGame()">Продолжить →</button>
+            </div>
+        </section>
+    `);
+}
+
+
+startGame();
