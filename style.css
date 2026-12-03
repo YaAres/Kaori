@@ -129,9 +129,9 @@ body::before {
     cursor: pointer;
     transition: .25s ease;
 }
-
 .think-button {
     position: relative;
+    transition: transform .35s ease;
 }
 
 .primary-button {
@@ -447,7 +447,7 @@ button:focus-visible {
     gap: 10px;
     opacity: 0;
     visibility: hidden;
-    animation: finalButtonsReveal .9s ease 8.8s forwards;
+    animation: finalButtonsReveal .9s ease 6.8s forwards;
 }
 
 @keyframes finalButtonsReveal {
@@ -456,7 +456,6 @@ button:focus-visible {
         visibility: visible;
     }
 }
-
 .yes-button {
     min-width: 145px;
 }
