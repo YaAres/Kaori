@@ -130,6 +130,10 @@ body::before {
     transition: .25s ease;
 }
 
+.think-button {
+    position: relative;
+}
+
 .primary-button {
     background: linear-gradient(135deg, #812b3c, #481923);
     border: 1px solid rgba(220,130,145,.3);
@@ -441,6 +445,16 @@ button:focus-visible {
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
+    opacity: 0;
+    visibility: hidden;
+    animation: finalButtonsReveal .9s ease 8.8s forwards;
+}
+
+@keyframes finalButtonsReveal {
+    to {
+        opacity: 1;
+        visibility: visible;
+    }
 }
 
 .yes-button {
