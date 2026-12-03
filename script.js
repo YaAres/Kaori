@@ -555,6 +555,45 @@ function dodgeThinkButton() {
     button.style.transform = `translate(${x}px, ${y}px)`;
 }
 
+function showProposalScreen() {
+    thinkButtonDodges = 0;
+
+    render(`
+        <section class="screen final-screen">
+            <div class="eyebrow">THE FINAL CHAPTER</div>
+
+            <div class="final-heart">♡</div>
+
+            <h1 class="final-title">
+                Ева...
+            </h1>
+
+            <h2 class="proposal-question">
+                <span style="animation-delay: 0s">Ты</span>
+                <span style="animation-delay: 1.2s">согласна</span>
+                <span style="animation-delay: 2.4s">стать</span>
+                <span style="animation-delay: 3.6s">моей</span>
+                <span style="animation-delay: 4.8s">девушкой?</span>
+            </h2>
+
+            <div class="final-buttons">
+                <button class="primary-button yes-button"
+                    onclick="conclude('yes')">
+                    Да ❤️
+                </button>
+
+                <button class="secondary-button think-button"
+                    onmouseenter="dodgeThinkButton()"
+                    onclick="conclude('think')">
+                    Мне нужно подумать
+                </button>
+            </div>
+
+            <div class="bottom-note">OUR STORY IS STILL BEING WRITTEN</div>
+        </section>
+    `);
+}
+
 function conclude(response) {
     if (response === "yes") {
         render(`
