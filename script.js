@@ -704,8 +704,9 @@ function showAlchemistGame() {
                 event.preventDefault();
                 checkAlchemistAnswer();
             }
-        });
+          });
     }
+}
 function checkAlchemistAnswer() {
     const elements = window.alchemistElements;
     const input = document.getElementById("elementAnswer");
