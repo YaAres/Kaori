@@ -527,8 +527,12 @@ function showFinalScreen() {
             </p>
 
             <h2 class="proposal-question">
-                Ты согласна стать моей девушкой?
-            </h2>
+    <span style="animation-delay: 2s">Ты</span>
+    <span style="animation-delay: 3.2s">согласна</span>
+    <span style="animation-delay: 4.4s">стать</span>
+    <span style="animation-delay: 5.6s">моей</span>
+    <span style="animation-delay: 6.8s">девушкой?</span>
+</h2>
 
             <div class="final-buttons">
                 <button class="primary-button yes-button"
