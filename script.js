@@ -286,7 +286,7 @@ function showConstellationGame() {
                     </div>
 
 <div class="evulya-constellation" id="evulyaConstellation">
-    Е в у л я
+    Евуля
 </div>
 
                     <div class="game-counter" id="starCounter">
