@@ -693,8 +693,19 @@ function showAlchemistGame() {
         </section>
     `);
 
-    window.alchemistElements = elements;
-}
+   window.alchemistElements = elements;
+
+    // Проверка ответа по нажатию Enter
+    const elementInput = document.getElementById("elementAnswer");
+
+    if (elementInput) {
+        elementInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                checkAlchemistAnswer();
+            }
+        });
+    }
 function checkAlchemistAnswer() {
     const elements = window.alchemistElements;
     const input = document.getElementById("elementAnswer");
@@ -788,7 +799,7 @@ const musicSongs = [
                 correct: 0
             },
             {
-                text: "С каким французским выражением герой сравнивает поведение девушки?",
+                text: "Как герой описывает собственное поведение, используя французское выражение?",
                 options: ["C'est la vie", "Cherchez la femme", "Déjà vu", "L'amour toujours"],
                 correct: 1
             }
