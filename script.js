@@ -549,8 +549,8 @@ function dodgeThinkButton() {
 
     thinkButtonDodges++;
 
-    const x = thinkButtonDodges === 1 ? 75 : -85;
-    const y = thinkButtonDodges === 1 ? -35 : 40;
+    const x = thinkButtonDodges === 1 ? 160 : -170;
+    const y = thinkButtonDodges === 1 ? -70 : 80;
 
     button.style.transform = `translate(${x}px, ${y}px)`;
 }
