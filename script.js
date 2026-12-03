@@ -502,6 +502,7 @@ function openLetter() {
 // ЭКРАН 4 — ПРЕДЛОЖЕНИЕ
 // ==========================================
 
+
 function showFinalScreen() {
     render(`
         <section class="screen final-screen">
@@ -527,31 +528,16 @@ function showFinalScreen() {
                 и продолжать нашу историю.
             </p>
 
-            <h2 class="proposal-question">
-    <span style="animation-delay: 2s">Ты</span>
-    <span style="animation-delay: 3.2s">согласна</span>
-    <span style="animation-delay: 4.4s">стать</span>
-    <span style="animation-delay: 5.6s">моей</span>
-    <span style="animation-delay: 6.8s">девушкой?</span>
-</h2>
-
-            <div class="final-buttons">
-                <button class="primary-button yes-button"
-                    onclick="conclude('yes')">
-                    Да ❤️
-                </button>
-
-                <button class="secondary-button think-button"
-    onmouseenter="dodgeThinkButton()"
-    onclick="conclude('think')">
-    Мне нужно подумать
-</button>
-            </div>
+            <button class="primary-button"
+                onclick="showProposalScreen()">
+                Продолжить
+            </button>
 
             <div class="bottom-note">OUR STORY IS STILL BEING WRITTEN</div>
         </section>
     `);
 }
+
 
 // ==========================================
 // ФИНАЛЬНЫЙ ОТВЕТ
