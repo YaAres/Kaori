@@ -233,6 +233,7 @@ button:focus-visible {
         opacity: 1;
         transform: translateY(0);
     }
+}
 
 .answer-list {
     display: flex;
