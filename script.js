@@ -11,6 +11,7 @@ let alchemistProgress = 0;
 let foundHeart = false;
 let heartPosition = 4;
 let openedTiles = [];
+let thinkButtonDodges = 0;
 
 const questions = [
     {
@@ -540,10 +541,11 @@ function showFinalScreen() {
                     Да ❤️
                 </button>
 
-                <button class="secondary-button"
-                    onclick="conclude('think')">
-                    Мне нужно подумать
-                </button>
+                <button class="secondary-button think-button"
+    onmouseenter="dodgeThinkButton()"
+    onclick="conclude('think')">
+    Мне нужно подумать
+</button>
             </div>
 
             <div class="bottom-note">OUR STORY IS STILL BEING WRITTEN</div>
@@ -554,6 +556,18 @@ function showFinalScreen() {
 // ==========================================
 // ФИНАЛЬНЫЙ ОТВЕТ
 // ==========================================
+function dodgeThinkButton() {
+    const button = document.querySelector(".think-button");
+
+    if (!button || thinkButtonDodges >= 2) return;
+
+    thinkButtonDodges++;
+
+    const x = thinkButtonDodges === 1 ? 75 : -85;
+    const y = thinkButtonDodges === 1 ? -35 : 40;
+
+    button.style.transform = `translate(${x}px, ${y}px)`;
+}
 
 function conclude(response) {
     if (response === "yes") {
@@ -682,9 +696,9 @@ function showAlchemistGame() {
                     maxlength="2"
                 >
 
-                <button class="button" onclick="checkAlchemistAnswer()">
-                    Проверить
-                </button>
+                <button class="primary-button" onclick="checkAlchemistAnswer()">
+    Проверить
+</button>
 
                 <p id="alchemistFeedback" class="description"></p>
 
@@ -748,7 +762,7 @@ function checkAlchemistAnswer() {
                             «Некоторые формулы невозможно объяснить наукой.
                             Но эту, кажется, ты только что расшифровала».
                         </p>
-                        <button class="button" onclick="startMusicChapter()">
+                        <button class="primary-button" onclick="startMusicChapter()">
                             Продолжить
                         </button>
                     </section>
